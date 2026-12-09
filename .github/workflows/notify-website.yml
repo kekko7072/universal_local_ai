@@ -1,0 +1,53 @@
+name: Notify website
+
+# Asks vezz.io to refresh its Universal Local AI pages after a release.
+# vezz.io's "Universal Local AI release sync" workflow then compares the site
+# with pub.dev, crates.io, PyPI and npm and opens a pull request when a
+# version changed. It also runs on a schedule, so a missed dispatch only
+# delays the update.
+#
+# Runs when main re-pins a submodule (step 4 of docs/releasing.md), when a
+# GitHub release is published here, and manually.
+#
+# Needs the secret WEBSITE_DISPATCH_TOKEN: a fine-grained token limited to
+# kekko7072/vezz.io with "Contents: read and write" (required by the
+# repository_dispatch API). Without it the job is skipped with a warning.
+# This workflow never publishes a package.
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - flutter_local_ai
+      - rust_local_ai
+      - typescript_local_ai
+      - python_local_ai
+      - .gitmodules
+  release:
+    types: [published]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Send repository_dispatch to kekko7072/vezz.io
+        env:
+          GH_TOKEN: ${{ secrets.WEBSITE_DISPATCH_TOKEN }}
+          SOURCE: ${{ github.repository }}
+          REF: ${{ github.event.release.tag_name || github.sha }}
+          EVENT: ${{ github.event_name }}
+        run: |
+          if [ -z "$GH_TOKEN" ]; then
+            echo "::warning::WEBSITE_DISPATCH_TOKEN is not set; the website will pick up the release on its next scheduled sync."
+            exit 0
+          fi
+          gh api repos/kekko7072/vezz.io/dispatches \
+            -f event_type=ula-release \
+            -f "client_payload[source]=$SOURCE" \
+            -f "client_payload[ref]=$REF" \
+            -f "client_payload[event]=$EVENT"
+          echo "Dispatched ula-release to kekko7072/vezz.io ($SOURCE@$REF)" >> "$GITHUB_STEP_SUMMARY"
