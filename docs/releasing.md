@@ -34,6 +34,38 @@ flutter_local_ai                             (independent today)
    (`git -C <submodule> checkout <sha>`, then commit the pointer) and update
    the status tables in `README.md` and `docs/projects.md`.
 
+## Website update
+
+The Universal Local AI pages on [vezz.io](https://vezz.io/universal-local-ai)
+read their versions from `src/lib/data/universal-local-ai.ts` in
+`kekko7072/vezz.io`. Its "Universal Local AI release sync" workflow compares
+that file with pub.dev, crates.io, PyPI and npm, and opens a pull request when
+a package has a newer release. Merging that pull request deploys the site.
+
+The sync runs:
+
+- right away, on a `repository_dispatch` of type `ula-release`. This
+  repository sends one through `.github/workflows/notify-website.yml` when
+  `main` re-pins a submodule or a GitHub release is published here;
+- every six hours, as a safety net, and on manual runs.
+
+The dispatch needs the secret `WEBSITE_DISPATCH_TOKEN`: a fine-grained token
+limited to `kekko7072/vezz.io` with "Contents: read and write". A package
+repository can notify the site as soon as it publishes by adding this as the
+last step of its release job, with the same secret:
+
+```yaml
+- name: Notify the website
+  if: ${{ env.WEBSITE_DISPATCH_TOKEN != '' }}
+  env:
+    WEBSITE_DISPATCH_TOKEN: ${{ secrets.WEBSITE_DISPATCH_TOKEN }}
+    GH_TOKEN: ${{ secrets.WEBSITE_DISPATCH_TOKEN }}
+  run: |
+    gh api repos/kekko7072/vezz.io/dispatches -f event_type=ula-release \
+      -f "client_payload[source]=${{ github.repository }}" \
+      -f "client_payload[ref]=${{ github.ref_name }}"
+```
+
 ## What CI checks here
 
 `.github/workflows/ci.yml` runs on every pull request and on `main`:
