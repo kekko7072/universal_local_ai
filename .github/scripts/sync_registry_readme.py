@@ -2,6 +2,8 @@
 """Refresh the registry-version column in README.md, not the submodule pins."""
 import argparse
 import json
+import os
+import time
 import re
 from pathlib import Path
 from urllib.error import HTTPError
@@ -86,6 +88,20 @@ def main():
     args = parser.parse_args()
     readme = Path(__file__).resolve().parents[2] / "README.md"
     current = readme.read_text(encoding="utf-8")
+    source = os.environ.get("RELEASE_SOURCE", "")
+    minimum = os.environ.get("RELEASE_VERSION", "")
+    if source or minimum:
+        owner, _, package = source.partition("/")
+        if owner != "kekko7072" or package not in SOURCES or not STABLE.fullmatch(minimum):
+            raise ValueError("Invalid package release event")
+        for attempt in range(6):
+            latest = fetch_version(package)
+            if latest and version_key(latest) >= version_key(minimum):
+                break
+            if attempt < 5:
+                time.sleep(20)
+        else:
+            raise RuntimeError("Release is not yet visible in the registry; scheduled sync will retry")
     refreshed = refresh(current)
     if args.write and refreshed != current:
         readme.write_text(refreshed, encoding="utf-8")
