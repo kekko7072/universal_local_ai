@@ -1,0 +1,53 @@
+name: Registry README sync
+
+on:
+  pull_request:
+    paths:
+      - README.md
+      - .github/scripts/*registry_readme.py
+      - .github/workflows/registry-readme-sync.yml
+  schedule:
+    - cron: '41 5,17 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: registry-readme-sync-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s .github/scripts -p 'test_sync_registry_readme.py'
+
+  sync:
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    needs: test
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python .github/scripts/sync_registry_readme.py --write >> "$GITHUB_STEP_SUMMARY"
+      - name: Open or update the README review PR
+        uses: peter-evans/create-pull-request@v7
+        with:
+          branch: chore/registry-readme-sync
+          delete-branch: true
+          add-paths: README.md
+          commit-message: 'docs: sync published package versions'
+          title: 'Update Universal Local AI registry versions'
+          body: |
+            Updates published stable versions in the README from pub.dev, crates.io, PyPI, and npm.
+            No submodule pins, source code, or backend capability claims are changed.

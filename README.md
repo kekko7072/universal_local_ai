@@ -35,17 +35,17 @@ idiomatic library for your ecosystem.
 
 ## Projects
 
-Every package remains independently versioned and publishable. Statuses below
-describe verified repository and registry state as of 11 October 2026; they do
-not promise backend support that has not been implemented and tested.
+Every package remains independently versioned and publishable. The table shows stable releases from the public registries, not the versions pinned for integration testing in this repository. Registry sync proposes README changes for review; it never changes submodule pins or publishes packages.
 
-| Ecosystem | Package | Registry | Status |
+<!-- registry-status:start -->
+| Ecosystem | Package | Registry | Latest stable |
 |---|---|---|---|
-| Dart | `dart_local_ai` | pub.dev | Planned |
-| Flutter | [`flutter_local_ai`](https://github.com/kekko7072/flutter_local_ai) | [pub.dev](https://pub.dev/packages/flutter_local_ai) | Published 0.2.1; automatic pub.dev and GitHub releases |
-| Rust | [`rust_local_ai`](https://github.com/kekko7072/rust_local_ai) | [crates.io](https://crates.io/crates/rust_local_ai) | Published 0.2.1; Apple Foundation Models and Windows Phi Silica (beta), Ubuntu inference snaps, local OpenAI-compatible servers |
-| Python | [`python_local_ai`](https://github.com/kekko7072/python_local_ai) | [PyPI](https://pypi.org/project/python-local-ai/) | Published 0.1.1; typed async and sync PyO3 bindings over `rust_local_ai` 0.2.1 |
-| TypeScript | [`typescript_local_ai`](https://github.com/kekko7072/typescript_local_ai) | npm | 0.1.0 release prepared with core plus `/react`, `/vue`, `/svelte` and `/next` subpaths; initial npm publication pending |
+| Dart | `dart_local_ai` | [pub.dev](https://pub.dev/packages/dart_local_ai) | Planned |
+| Flutter | `flutter_local_ai` | [pub.dev](https://pub.dev/packages/flutter_local_ai) | 0.5.0 |
+| Rust | `rust_local_ai` | [crates.io](https://crates.io/crates/rust_local_ai) | 0.2.1 |
+| Python | `python_local_ai` | [PyPI](https://pypi.org/project/python-local-ai/) | 0.1.1 |
+| TypeScript | `typescript_local_ai` | [npm](https://www.npmjs.com/package/typescript_local_ai) | Prepared |
+<!-- registry-status:end -->
 
 `typescript_local_ai` is one npm package with an entry point per framework:
 plain TypeScript, React (including Next.js client components), Vue, Svelte,
