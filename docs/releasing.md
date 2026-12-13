@@ -31,40 +31,37 @@ flutter_local_ai                             (independent today)
    merge, and release.
 3. Release any other package that changed.
 4. In this repository, re-pin each submodule to its released `main` commit
-   (`git -C <submodule> checkout <sha>`, then commit the pointer) and update
-   the status tables in `README.md` and `docs/projects.md`.
+   (`git -C <submodule> checkout <sha>`, then commit the pointer) when the combination is tested. Registry versions and submodule pins are independent.
 
-## Website update
+## Registry catalog and website update
 
-The Universal Local AI pages on [vezz.io](https://vezz.io/universal-local-ai)
-read their versions from `src/lib/data/universal-local-ai.ts` in
-`kekko7072/vezz.io`. Its "Universal Local AI release sync" workflow compares
-that file with pub.dev, crates.io, PyPI and npm, and opens a pull request when
-a package has a newer release. Merging that pull request deploys the site.
+1. After a successful stable registry upload, the package workflow sends
+   `ula-package-release` to this repository. Failed publishes, dry runs,
+   TestPyPI and prereleases do not request a website change.
+2. **Registry README sync** waits briefly for registry visibility and opens
+   or updates one README-only PR. The scheduled job catches missed events.
+   Review and merge this PR. No submodule is automatically repinned.
+3. A README change on `main` notifies vezz.io. The site only proposes
+   versions already approved in the umbrella README and verified in their
+   registries, even when its own scheduled/manual fallback runs. Merging
+   the website PR deploys Firebase Hosting.
 
-The sync runs:
+### Required GitHub setup
 
-- right away, on a `repository_dispatch` of type `ula-release`. This
-  repository sends one through `.github/workflows/notify-website.yml` when
-  `main` re-pins a submodule or a GitHub release is published here;
-- every six hours, as a safety net, and on manual runs.
-
-The dispatch needs the secret `WEBSITE_DISPATCH_TOKEN`: a fine-grained token
-limited to `kekko7072/vezz.io` with "Contents: read and write". A package
-repository can notify the site as soon as it publishes by adding this as the
-last step of its release job, with the same secret:
-
-```yaml
-- name: Notify the website
-  if: ${{ env.WEBSITE_DISPATCH_TOKEN != '' }}
-  env:
-    WEBSITE_DISPATCH_TOKEN: ${{ secrets.WEBSITE_DISPATCH_TOKEN }}
-    GH_TOKEN: ${{ secrets.WEBSITE_DISPATCH_TOKEN }}
-  run: |
-    gh api repos/kekko7072/vezz.io/dispatches -f event_type=ula-release \
-      -f "client_payload[source]=${{ github.repository }}" \
-      -f "client_payload[ref]=${{ github.ref_name }}"
-```
+- Each publishing repository needs an Actions secret named
+  `ULA_UMBRELLA_DISPATCH_TOKEN`: use a fine-grained GitHub token restricted to
+  `kekko7072/universal_local_ai`, with **Contents: read and write** for the
+  repository dispatch endpoint. Do not reuse registry-publishing credentials.
+- The umbrella needs `WEBSITE_DISPATCH_TOKEN` scoped to `kekko7072/vezz.io`
+  with **Contents: read and write** for the second dispatch.
+- The umbrella and website repositories need **Allow GitHub Actions to create
+  and approve pull requests** in **Settings → Actions → General**. These
+  workflows only create or update review PRs; they never approve or merge them.
+- To test without publishing, run the umbrella workflow manually with a
+  real existing version difference, review its PR and check the site dispatch
+  after a human merge. To verify the first hop, inspect the notification job
+  on the next real stable package release. Dart's release workflow can use
+  the same first hop once its package repository exists.
 
 ## What CI checks here
 

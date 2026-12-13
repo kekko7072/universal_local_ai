@@ -6,6 +6,8 @@ on:
       - README.md
       - .github/scripts/*registry_readme.py
       - .github/workflows/registry-readme-sync.yml
+  repository_dispatch:
+    types: [ula-package-release]
   schedule:
     - cron: '41 5,17 * * *'
   workflow_dispatch:
@@ -39,7 +41,11 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python .github/scripts/sync_registry_readme.py --write >> "$GITHUB_STEP_SUMMARY"
+      - name: Refresh approved package metadata
+        env:
+          RELEASE_SOURCE: ${{ github.event.client_payload.source }}
+          RELEASE_VERSION: ${{ github.event.client_payload.version }}
+        run: python .github/scripts/sync_registry_readme.py --write >> "$GITHUB_STEP_SUMMARY"
       - name: Open or update the README review PR
         uses: peter-evans/create-pull-request@v7
         with:
