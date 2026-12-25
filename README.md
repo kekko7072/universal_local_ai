@@ -57,8 +57,8 @@ replaces it.
 The Flutter package currently implements Apple Foundation Models, Android ML
 Kit GenAI, Windows AI Foundry, and Chrome's Prompt API with different verified
 capabilities on each platform. `typescript_local_ai` has a unit-tested Chrome
-Prompt API adapter, and a Node adapter that waits for the unpublished native
-addon. See [platforms](docs/platforms.md) for the careful support matrix.
+Prompt API adapter, and a Node adapter over the optional
+`@typescript_local_ai/native` addon. See [platforms](docs/platforms.md) for the careful support matrix.
 
 ## One ecosystem, four principles
 
@@ -145,6 +145,23 @@ Clone with `git clone --recurse-submodules`, or run
 `git submodule update --init` in an existing checkout. Package code is never
 copied into this repository; change it in the package's repository and re-pin
 the submodule here.
+
+## For AI assistants
+
+[`llms.txt`](llms.txt) is a short index of the ecosystem, and
+[`skills/universal-local-ai`](skills/universal-local-ai/SKILL.md) is an agent
+skill that helps a coding assistant pick a package and use it correctly. To
+install the skill in a project:
+
+```sh
+mkdir -p .claude/skills/universal-local-ai
+curl -fsSL https://vezz.io/universal-local-ai/skill.md \
+  -o .claude/skills/universal-local-ai/SKILL.md
+```
+
+Other assistants use the same file from their own skills folder. These two
+files are the only copies to edit: vezz.io republishes them from `main` each
+time it is deployed. Flutter setup has its own skill in `flutter_local_ai`.
 
 ## Contributing
 

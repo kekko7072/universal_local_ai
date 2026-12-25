@@ -1,0 +1,22 @@
+name: AI docs
+
+# Checks llms.txt and the agent skill: format, and that every link to a
+# repository file still resolves.
+on:
+  pull_request:
+  push:
+    branches: [main]
+  schedule:
+    - cron: '17 6 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Check llms.txt and skills
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 .github/scripts/check-ai-docs.py --online

@@ -21,13 +21,13 @@ The detailed, version-specific matrix remains in the existing
 
 ## Rust
 
-`rust_local_ai` 0.2.0 reports these adapters:
+`rust_local_ai` reports these adapters:
 
 | Platform | Backend | Qualification |
 |---|---|---|
-| macOS | Apple Foundation Models | Beta; macOS 26+ with Apple Intelligence; token counting on 26.4+ |
-| Windows | Phi Silica (Windows App SDK) | Beta; Copilot+ PC or supported GPU, Windows 11 25H2+, and an app with package identity declaring `systemAIModels` |
-| Linux | Ubuntu inference snaps | Uses an installed snap such as `qwen3`; streaming supported |
+| macOS | Apple Foundation Models | Tested against the real system model; macOS 26+ with Apple Intelligence; token counting on 26.4+ |
+| Windows | Windows language model (Windows App SDK; Phi Silica, being replaced by Aion Instruct) | Beta; Copilot+ PC or supported GPU, Windows 11 25H2+, and an app with package identity declaring `systemAIModels` |
+| Linux | Ubuntu inference snaps, else Ollama | Uses an installed, running snap such as `qwen3`, or a local Ollama with a model pulled; streaming supported |
 | Any | Local OpenAI-compatible server | `openai_compatible()` for llama.cpp, Ollama, LM Studio or Foundry Local; `http://` on this machine only |
 
 "Beta" means built and type-checked in CI but not yet run against a real
@@ -38,7 +38,7 @@ model. See that repository's support matrix for details.
 | Runtime | Adapter in `typescript_local_ai` | Qualification |
 |---|---|---|
 | Browser | Chrome Prompt API (`LanguageModel`) | Unit-tested against a simulated `LanguageModel`; not yet validated in a real Chrome build. Streaming and model download are bridged. Structured output and image input are not exposed, and the adapter reports them as unsupported. |
-| Node.js | `@typescript_local_ai/native` (napi-rs over `rust_local_ai`) | The adapter and its contract exist, but the addon is not built or published, so Node reports `unavailable`. |
+| Node.js | `@typescript_local_ai/native` (napi-rs over `rust_local_ai`) | Optional addon with prebuilt binaries for macOS, Windows and glibc Linux. Tested in CI against a local test server; not yet run against a real system model. Without the addon, Node reports `unavailable`. |
 | Edge runtimes | none | Reports `unavailable`. |
 
 React, Vue, Svelte and Next.js are supported as framework integrations
@@ -51,7 +51,7 @@ support is exactly the Rust table above. CI tests it against the fake backend
 and, end to end, against the OpenAI-compatible backend with a local test
 server. The Apple, Windows and inference-snap paths haven't yet been run from
 Python on real hardware. A plain `python.exe` has no package identity, so on
-Windows Phi Silica reports `provider_not_installed`.
+Windows it reports `provider_not_installed`.
 
 ## Not yet implemented
 

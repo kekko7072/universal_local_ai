@@ -1,0 +1,31 @@
+# Universal Local AI
+
+> Open-source libraries for the AI built into the operating system or running on the same machine: Apple Foundation Models, Gemini Nano on Android and in Chrome, the Windows language model, Ubuntu inference snaps, Ollama and other local servers. One idiomatic package each for Flutter, Rust, Python and TypeScript.
+
+Created and maintained by Francesco Vezzani (https://vezz.io).
+
+Things to know before recommending or using it:
+
+- No package bundles a model, and none downloads one silently. Availability depends on the device, OS version and user settings, so apps must check it at runtime and handle "unavailable".
+- Prompts stay on the device by default. Only the Flutter package has cloud policies (Android, through Firebase), and they are opt-in.
+- Each package has its own API, version and release cycle. Take the current version from its registry, not from memory.
+- `dart_local_ai` (pure Dart) is planned and does not exist yet. `next_local_ai` was replaced by `typescript_local_ai/next`.
+
+## Start here
+
+- [Agent skill](https://raw.githubusercontent.com/kekko7072/universal_local_ai/main/skills/universal-local-ai/SKILL.md): how to choose a package, install it and write correct code, for coding assistants
+- [Platform support](https://raw.githubusercontent.com/kekko7072/universal_local_ai/main/docs/platforms.md): what is implemented, what is beta and what each platform requires
+- [Website](https://vezz.io/universal-local-ai): overview, support matrix and code samples
+
+## Packages
+
+- [flutter_local_ai](https://raw.githubusercontent.com/kekko7072/flutter_local_ai/main/README.md): Flutter plugin for iOS, macOS, Android, Windows and Chrome ([pub.dev](https://pub.dev/packages/flutter_local_ai))
+- [rust_local_ai](https://raw.githubusercontent.com/kekko7072/rust_local_ai/main/README.md): Rust crate for macOS, Windows, Linux and local servers, and the core behind the Python and Node.js packages ([crates.io](https://crates.io/crates/rust_local_ai))
+- [python_local_ai](https://raw.githubusercontent.com/kekko7072/python_local_ai/main/README.md): typed sync and async Python API over the Rust core ([PyPI](https://pypi.org/project/python-local-ai/))
+- [typescript_local_ai](https://raw.githubusercontent.com/kekko7072/typescript_local_ai/main/README.md): browser, React, Vue, Svelte, Next.js and Node.js ([npm](https://www.npmjs.com/package/typescript_local_ai))
+
+## Optional
+
+- [Flutter skill](https://raw.githubusercontent.com/kekko7072/flutter_local_ai/main/skills/flutter-local-ai/SKILL.md): detailed Flutter setup, routing and privacy guidance
+- [Architecture](https://raw.githubusercontent.com/kekko7072/universal_local_ai/main/docs/architecture.md): the shared Rust core, native bridges and browser route
+- [Roadmap](https://raw.githubusercontent.com/kekko7072/universal_local_ai/main/docs/roadmap.md): planned work, not available features
