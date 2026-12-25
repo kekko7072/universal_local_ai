@@ -41,10 +41,10 @@ Every package remains independently versioned and publishable. The table shows s
 | Ecosystem | Package | Registry | Latest stable |
 |---|---|---|---|
 | Dart | `dart_local_ai` | [pub.dev](https://pub.dev/packages/dart_local_ai) | Planned |
-| Flutter | `flutter_local_ai` | [pub.dev](https://pub.dev/packages/flutter_local_ai) | 0.6.0 |
-| Rust | `rust_local_ai` | [crates.io](https://crates.io/crates/rust_local_ai) | 0.3.0 |
+| Flutter | `flutter_local_ai` | [pub.dev](https://pub.dev/packages/flutter_local_ai) | 0.6.2 |
+| Rust | `rust_local_ai` | [crates.io](https://crates.io/crates/rust_local_ai) | 0.4.0 |
 | Python | `python_local_ai` | [PyPI](https://pypi.org/project/python-local-ai/) | 0.2.1 |
-| TypeScript | `typescript_local_ai` | [npm](https://www.npmjs.com/package/typescript_local_ai) | Prepared |
+| TypeScript | `typescript_local_ai` | [npm](https://www.npmjs.com/package/typescript_local_ai) | 0.2.0 |
 <!-- registry-status:end -->
 
 `typescript_local_ai` is one npm package with an entry point per framework:
