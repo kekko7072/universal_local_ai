@@ -48,8 +48,12 @@ See [Dart migration](dart-migration.md).
 - [x] Add thin React, Vue, Svelte and Next.js (server) adapters as subpaths
   of the same package.
 - [ ] Validate the Prompt API adapter in a real Chrome build.
-- [ ] Build and publish `@typescript_local_ai/native` (napi-rs over
-  `rust_local_ai`) for the Node backend.
+- [x] Add one JSON bridge with a C ABI to `rust_local_ai` for the bindings.
+- [x] Build `@typescript_local_ai/native` over that bridge.
+- [ ] Publish `@typescript_local_ai/native` and `typescript_local_ai` to npm.
+- [ ] Add opt-in Foundry Local support once, in `rust_local_ai`, without
+  implicit model downloads.
+- [ ] Extract one Swift library for `flutter_local_ai` and `rust_local_ai`.
 - [ ] Add example apps (Vite + React, Next.js, Nuxt, SvelteKit) and build them
   in CI.
 - [x] Build `python_local_ai` as PyO3 bindings over `rust_local_ai`.

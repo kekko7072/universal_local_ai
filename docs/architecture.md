@@ -84,11 +84,39 @@ treated as interchangeable. Adapters never probe availability during server
 rendering. If an adapter grows enough to need its own release cadence, it can
 move to a scoped package, and the old subpath can keep re-exporting it.
 
-### Rust
+### Rust, the shared core
 
-Rust owns its native types, traits, safety model, and platform bindings. It may
-inform other packages' concepts, but no cross-language abstraction is required
-until multiple implementations demonstrate a concrete need.
+`rust_local_ai` is where shared behavior lives: backend selection,
+availability, sessions, streaming, cancellation, errors and safety rules. A
+package reaches native AI by the shortest route that loses nothing:
+
+| Route | Used for | Why |
+|---|---|---|
+| Rust core | macOS, Windows, Linux, local servers | One adapter per platform, shared by every language |
+| Native bridge (Swift, Kotlin) | iOS and macOS in Flutter; Android | The vendor API exists only in that language, or offers features the core does not expose |
+| Browser API | Chrome | Already a JavaScript API |
+
+A vendor's own SDK for a language is worth supporting when it offers something
+the core cannot, as an opt-in next to it. `python_local_ai` does this with
+Apple's Python SDK.
+
+Bindings reach the core in one of two ways:
+
+- **Directly**, in Rust: `python_local_ai` with PyO3.
+- **Through `rust_local_ai/bridge`**: JSON requests over one function, with a
+  three-function C ABI. `@typescript_local_ai/native` uses it, and
+  `dart_local_ai` will. A new core feature becomes a new method or field there,
+  not a new native function in each language.
+
+Packages still release independently. Updating the core does not update them:
+each one moves to the new version, runs its own tests and releases.
+
+| Step | State |
+|---|---|
+| Bridge and Node addon | Written, not released |
+| `dart_local_ai` over the bridge | Planned |
+| Flutter on Linux, then Windows, over `dart_local_ai` | Planned; replaces Flutter's C++ service |
+| One Swift library for Flutter and the Rust core | Planned; last, because Flutter's Swift service has features the core lacks |
 
 ## Backend adapters
 

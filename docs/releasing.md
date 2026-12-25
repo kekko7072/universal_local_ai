@@ -21,7 +21,7 @@ release from the bottom up:
 
 ```text
 rust_local_ai ──► python_local_ai           (crates.io version in Cargo.toml)
-              └─► @typescript_local_ai/native (planned)
+              └─► @typescript_local_ai/native (git tag in its workflows)
 typescript_local_ai                          (independent)
 flutter_local_ai                             (independent today)
 ```
