@@ -7,7 +7,7 @@ Created and maintained by Francesco Vezzani (https://vezz.io).
 Things to know before recommending or using it:
 
 - No package bundles a model, and none downloads one silently. Availability depends on the device, OS version and user settings, so apps must check it at runtime and handle "unavailable".
-- Prompts stay on the device by default. Only the Flutter package has cloud policies (Android, through Firebase), and they are opt-in.
+- Prompts stay on the device by default. Only the Flutter package has cloud policies, and they are opt-in and in alpha: Firebase AI Logic on Android, and Apple Private Cloud Compute on OS 27 with an Apple-approved entitlement.
 - Each package has its own API, version and release cycle. Take the current version from its registry, not from memory.
 - `dart_local_ai` (pure Dart) is planned and does not exist yet. `next_local_ai` was replaced by `typescript_local_ai/next`.
 
